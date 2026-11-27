@@ -1,0 +1,25 @@
+[package]
+name = "smartai-app"
+version = "0.1.0"
+edition = "2021"
+description = "SmartAi desktop window (Tauri 2). All logic lives in smartai-core."
+publish = false
+
+# Standalone workspace: the core's `cargo test` at the repo root must not need the Tauri/GTK toolchain.
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+smartai-core = { path = "../crates/core" }
+smartai-platform = { path = "../crates/platform" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

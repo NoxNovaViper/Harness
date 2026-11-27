@@ -1,0 +1,15 @@
+[package]
+name = "smartai-platform"
+version = "0.1.0"
+edition = "2021"
+description = "Real-world adapters for smartai-core: HTTPS client and Windows Credential Manager secret store"
+publish = false
+
+[dependencies]
+smartai-core = { path = "../core" }
+ureq = { version = "2", default-features = false, features = ["tls"] }
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+
+[dev-dependencies]
